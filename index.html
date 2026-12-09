@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerámicos UNAL — Guía Interactiva de Parcial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-brand">
+        <div class="brand-badge">UNAL</div>
+        <div class="brand-text">
+          <strong>Cerámicos 2026-2S</strong>
+          <span>Prep. Parcial Final</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Cerrar menú">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" type="button" data-view="inicio">
+          <span class="nav-icon">🏠</span>
+          <span>Inicio y Ruta</span>
+        </button>
+        <button class="nav-item" type="button" data-view="bloques">
+          <span class="nav-icon">📚</span>
+          <span>Bloques de Estudio</span>
+        </button>
+        <button class="nav-item" type="button" data-view="flashcards">
+          <span class="nav-icon">🃏</span>
+          <span>Flashcards (40)</span>
+        </button>
+        <button class="nav-item" type="button" data-view="simulacro">
+          <span class="nav-icon">📝</span>
+          <span>Simulacro Parcial</span>
+        </button>
+        <button class="nav-item" type="button" data-view="calculadoras">
+          <span class="nav-icon">🧮</span>
+          <span>Fórmulas y Calculadoras</span>
+        </button>
+        <button class="nav-item" type="button" data-view="trampas">
+          <span class="nav-icon">⚠️</span>
+          <span>Trampas de Parcial</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-blocks">
+        <div class="sidebar-section-label">Acceso rápido por bloque</div>
+        <button class="quick-block-btn" type="button" data-quick-block="b1">
+          <span class="dot dot-b1"></span>
+          <span>1. Materias Primas</span>
+        </button>
+        <button class="quick-block-btn" type="button" data-quick-block="b2">
+          <span class="dot dot-b2"></span>
+          <span>2. Reología y Conformado</span>
+        </button>
+        <button class="quick-block-btn" type="button" data-quick-block="b3">
+          <span class="dot dot-b3"></span>
+          <span>3. Sinterización y Ceramografía</span>
+        </button>
+        <button class="quick-block-btn" type="button" data-quick-block="b4">
+          <span class="dot dot-b4"></span>
+          <span>4. Cemento</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="resetProgressBtn" class="btn-ghost-danger" type="button">
+          Reiniciar progreso
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Abrir menú">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              id="globalSearchInput"
+              type="search"
+              placeholder="Buscar tema, fórmula, fase, trampa (ej. Bogue, zeta, 573, Gibson)..."
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Limpiar búsqueda">✕</button>
+            <div id="searchResultsDropdown" class="search-dropdown hidden" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="mastery-pill" title="Submódulos marcados como dominados">
+            <span class="mastery-label">Dominio:</span>
+            <strong id="globalMasteryText">0 / 14</strong>
+            <div class="mini-progress">
+              <div id="globalMasteryBar" class="mini-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Cambiar tema claro u oscuro">
+            <span id="themeIcon">🌙</span>
+            <span class="hide-sm" id="themeLabel">Oscuro</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: INICIO -->
+        <section id="view-inicio" class="view active">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow">7 presentaciones pendientes · 100% offline</span>
+              <h1>Preparación Completa para tu Parcial de Cerámicos</h1>
+              <p>
+                Cubre exclusivamente los 4 bloques que quedaron por fuera del examen anterior:
+                <strong>Materias Primas</strong>, <strong>Reología y Conformado</strong>,
+                <strong>Sinterización y Ceramografía</strong>, y <strong>Cemento</strong>.
+                Todo con los valores exactos, mecanismos, diagramas y preguntas trampa de tus diapositivas UNAL.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-go-view="bloques">Empezar por Bloques</button>
+                <button class="btn-secondary" type="button" data-go-view="simulacro">Hacer Simulacro (40 preg.)</button>
+                <button class="btn-outline" type="button" data-go-view="trampas">Repaso de Trampas</button>
+              </div>
+            </div>
+            <div class="hero-stats" id="homeStatsGrid"></div>
+          </div>
+
+          <div class="section-heading">
+            <h2>Mapa de los 4 Bloques de Estudio</h2>
+            <p>Haz clic en cualquier bloque para ir directo a sus submódulos, tablas comparativas y diagramas.</p>
+          </div>
+          <div id="homeBlocksGrid" class="blocks-overview-grid"></div>
+
+          <div class="study-plan-card">
+            <h3>Estrategia recomendada para llegar firme al parcial de mañana</h3>
+            <div class="plan-steps-grid">
+              <div class="plan-step">
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Lectura activa por bloque</strong>
+                  <p>Recorre cada submódulo fijándote en las tablas comparativas y en los recuadros de <em>Trampa de Parcial</em>. Marca como dominado lo que ya entiendas.</p>
+                </div>
+              </div>
+              <div class="plan-step">
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Fijación con Flashcards (40)</strong>
+                  <p>Practica números críticos (573 °C, 0.02 V, 0.64 de Bogue, 1.570 de Mendelson, rangos de humedad) usando espacio para voltear y flechas para avanzar.</p>
+                </div>
+              </div>
+              <div class="plan-step">
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Calculadoras + Simulacro</strong>
+                  <p>Prueba un par de cálculos de Bogue, Mendelson y porosidad, y luego presenta el simulacro en modo examen con cronómetro. Repite tus preguntas falladas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: BLOQUES DE ESTUDIO -->
+        <section id="view-bloques" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Bloques de Estudio</h1>
+              <p>Contenido completo estructurado por submódulos, tablas, diagramas SVG y alertas de parcial.</p>
+            </div>
+          </div>
+
+          <div id="blockFilterBar" class="block-pills"></div>
+          <div id="blockHeaderBanner" class="block-banner"></div>
+          <div id="submodulesContainer" class="submodules-list"></div>
+        </section>
+
+        <!-- VIEW 3: FLASHCARDS -->
+        <section id="view-flashcards" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Flashcards de Memorización Activa</h1>
+              <p>Atajos: <kbd>Espacio</kbd> para voltear, <kbd>←</kbd> / <kbd>→</kbd> para navegar.</p>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div id="fcBlockFilter" class="pill-group"></div>
+            <div class="toolbar-controls">
+              <select id="fcStatusFilter" class="select-control" aria-label="Filtrar por estado">
+                <option value="all">Todas las tarjetas</option>
+                <option value="review">Pendientes / Repasar</option>
+                <option value="known">Ya dominadas</option>
+              </select>
+              <button id="fcShuffleBtn" class="btn-outline" type="button">🔀 Mezclar</button>
+            </div>
+          </div>
+
+          <div class="fc-stage">
+            <div class="fc-meta-bar">
+              <span id="fcCounterText">Tarjeta 1 de 40</span>
+              <span id="fcKnownBadge" class="status-tag">Pendiente</span>
+            </div>
+
+            <div id="flashcardBox" class="flashcard" tabindex="0" role="button" aria-label="Voltear flashcard">
+              <div class="flashcard-inner" id="flashcardInner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-card-top">
+                    <span id="fcFrontBlock" class="block-chip">Bloque 1</span>
+                    <span class="fc-hint">Clic o Espacio para ver respuesta</span>
+                  </div>
+                  <div id="fcFrontQuestion" class="fc-question"></div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-card-top">
+                    <span id="fcBackBlock" class="block-chip">Bloque 1</span>
+                    <span class="fc-hint">Respuesta clave de diapositivas</span>
+                  </div>
+                  <div id="fcBackAnswer" class="fc-answer"></div>
+                  <div id="fcBackNote" class="fc-note"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-actions">
+              <button id="fcPrevBtn" class="btn-outline" type="button">← Anterior</button>
+              <div class="fc-mark-group">
+                <button id="fcMarkReviewBtn" class="btn-warn" type="button">🔁 Repasar después</button>
+                <button id="fcMarkKnownBtn" class="btn-success" type="button">✓ La sé</button>
+              </div>
+              <button id="fcNextBtn" class="btn-outline" type="button">Siguiente →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SIMULACRO PARCIAL -->
+        <section id="view-simulacro" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Simulacro de Parcial</h1>
+              <p>40 preguntas tipo examen basadas en las diapositivas y trampas conceptuales.</p>
+            </div>
+          </div>
+
+          <!-- Setup Screen -->
+          <div id="quizSetupPanel" class="quiz-setup-card">
+            <div class="setup-grid">
+              <div class="setup-field">
+                <label for="quizScopeSelect">Alcance del cuestionario</label>
+                <select id="quizScopeSelect" class="select-control">
+                  <option value="all40">Simulacro completo (40 preguntas — todos los bloques)</option>
+                  <option value="mix20">Mezcla rápida balanceada (20 preguntas — 5 por bloque)</option>
+                  <option value="b1">Solo Bloque 1: Materias Primas (10 preguntas)</option>
+                  <option value="b2">Solo Bloque 2: Reología y Conformado (10 preguntas)</option>
+                  <option value="b3">Solo Bloque 3: Sinterización y Ceramografía (10 preguntas)</option>
+                  <option value="b4">Solo Bloque 4: Cemento (10 preguntas)</option>
+                  <option value="missed">Solo preguntas falladas anteriormente</option>
+                </select>
+              </div>
+
+              <div class="setup-field">
+                <label>Modo de presentación</label>
+                <div class="mode-toggle-group">
+                  <label class="radio-card">
+                    <input type="radio" name="quizMode" value="practice" checked />
+                    <div>
+                      <strong>Modo Práctica</strong>
+                      <span>Retroalimentación inmediata al responder cada pregunta.</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="quizMode" value="exam" />
+                    <div>
+                      <strong>Modo Examen (Cronómetro)</strong>
+                      <span>Sin pistas hasta entregar; desglose de puntaje por bloque al final.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="setup-footer">
+              <div id="quizMissedInfo" class="muted-text"></div>
+              <button id="startQuizBtn" class="btn-primary" type="button">Comenzar Simulacro</button>
+            </div>
+          </div>
+
+          <!-- Active Quiz Runner -->
+          <div id="quizRunnerPanel" class="quiz-runner hidden">
+            <div class="quiz-status-bar">
+              <div class="quiz-progress-info">
+                <span id="quizProgressLabel">Pregunta 1 de 40</span>
+                <span id="quizBlockTag" class="block-chip">Bloque 1</span>
+              </div>
+              <div class="quiz-timer-box">
+                <span id="quizTimerDisplay" class="timer-pill">⏱ 00:00</span>
+                <button id="quitQuizBtn" class="btn-outline btn-sm" type="button">Salir</button>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="quizProgressBar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <div class="question-card">
+              <h2 id="quizQuestionText" class="question-title"></h2>
+              <div id="quizOptionsList" class="options-list"></div>
+              <div id="quizExplanationBox" class="explanation-box hidden"></div>
+            </div>
+
+            <div class="quiz-nav-footer">
+              <button id="quizPrevBtn" class="btn-outline" type="button">← Anterior</button>
+              <div class="quiz-nav-right">
+                <button id="quizNextBtn" class="btn-primary" type="button">Siguiente →</button>
+                <button id="quizFinishBtn" class="btn-success hidden" type="button">Finalizar y Calificar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Results Screen -->
+          <div id="quizResultsPanel" class="quiz-results hidden">
+            <div class="results-hero">
+              <div class="score-circle">
+                <span id="resultPercentText">0%</span>
+                <small id="resultFractionText">0 / 0</small>
+              </div>
+              <div class="results-summary">
+                <h2 id="resultHeadline">Resultado del Simulacro</h2>
+                <p id="resultSubtext"></p>
+                <div class="hero-actions">
+                  <button id="retryAllBtn" class="btn-primary" type="button">Nuevo Simulacro</button>
+                  <button id="retryMissedBtn" class="btn-warn hidden" type="button">Practicar solo las falladas</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <h3>Desempeño por bloque</h3>
+            </div>
+            <div id="resultBreakdownGrid" class="breakdown-grid"></div>
+
+            <div class="section-heading">
+              <h3>Revisión detallada de respuestas</h3>
+            </div>
+            <div id="resultReviewList" class="review-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: FÓRMULAS Y CALCULADORAS -->
+        <section id="view-calculadoras" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Fórmulas Clave y Calculadoras Interactivas</h1>
+              <p>Practica la parte cuantitativa del parcial con verificación automática de condiciones límite.</p>
+            </div>
+          </div>
+
+          <div class="calculators-grid">
+            <!-- Calc 1: Bogue -->
+            <div class="calc-card">
+              <div class="calc-header">
+                <h3>1. Ecuaciones de Bogue (Clinker)</h3>
+                <button id="boguePresetBtn" class="btn-outline btn-sm" type="button">Cargar ejemplo</button>
+              </div>
+              <p class="calc-desc">Evalúa automáticamente el criterio <code>%Fe₂O₃ / %Al₂O₃ ≥ 0.64</code> vs. <code>&lt; 0.64</code> (donde desaparece C₃A).</p>
+              <div class="input-grid-3">
+                <label>% CaO <input id="bogueCaO" type="number" step="0.01" value="64.5" /></label>
+                <label>% SiO₂ <input id="bogueSiO2" type="number" step="0.01" value="21.2" /></label>
+                <label>% Al₂O₃ <input id="bogueAl2O3" type="number" step="0.01" value="5.4" /></label>
+                <label>% Fe₂O₃ <input id="bogueFe2O3" type="number" step="0.01" value="3.8" /></label>
+                <label>% SO₃ <input id="bogueSO3" type="number" step="0.01" value="2.1" /></label>
+                <label>% CaO libre <input id="bogueCaOLibre" type="number" step="0.01" value="0.8" /></label>
+              </div>
+              <div id="bogueOutput" class="calc-output"></div>
+            </div>
+
+            <!-- Calc 2: Mendelson -->
+            <div class="calc-card">
+              <div class="calc-header">
+                <h3>2. Tamaño de Grano (Método de Mendelson)</h3>
+                <button id="mendelsonPresetBtn" class="btn-outline btn-sm" type="button">Cargar ejemplo</button>
+              </div>
+              <p class="calc-desc">Fórmula: <code>N_L⁰ = n / (L₀ / M₀)</code>, <code>L̄ = 1 / N_L⁰</code>, <code>D̄ = 1.570 · L̄</code> (usar al menos 5 líneas aleatorias).</p>
+              <div class="input-grid-3">
+                <label>L₀ total trazada (mm) <input id="mendL0" type="number" step="0.1" value="250" /></label>
+                <label>Magnificación M₀ (×) <input id="mendM0" type="number" step="1" value="500" /></label>
+                <label>Intersecciones n <input id="mendN" type="number" step="1" value="64" /></label>
+              </div>
+              <div id="mendelsonOutput" class="calc-output"></div>
+            </div>
+
+            <!-- Calc 3: Porosidad y Einstein -->
+            <div class="calc-card">
+              <div class="calc-header">
+                <h3>3. Porosidad (fₚ) y Viscosidad de Einstein (ηᵣ)</h3>
+              </div>
+              <p class="calc-desc">Porosidad total <code>fₚ = 1 − ρ_b / ρ_t</code> y viscosidad relativa <code>ηᵣ = 1 + 2.5c</code> (suspensiones diluidas no atractivas).</p>
+              <div class="subcalc-split">
+                <div>
+                  <h4>Porosidad por densidades</h4>
+                  <div class="input-grid-2">
+                    <label>ρ_b aparente (g/cm³) <input id="poroRhob" type="number" step="0.01" value="3.52" /></label>
+                    <label>ρ_t verdadera (g/cm³) <input id="poroRhot" type="number" step="0.01" value="3.96" /></label>
+                  </div>
+                  <div id="poroOutput" class="calc-output"></div>
+                </div>
+                <div>
+                  <h4>Ecuación de Einstein</h4>
+                  <div class="input-grid-2">
+                    <label>Fracción vol. c (0–1) <input id="einC" type="number" step="0.01" min="0" max="0.8" value="0.08" /></label>
+                    <label>η₀ líquido (cP) <input id="einEta0" type="number" step="0.1" value="1.0" /></label>
+                  </div>
+                  <div id="einOutput" class="calc-output"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calc 4: Álcalis y Gibson-Ashby -->
+            <div class="calc-card">
+              <div class="calc-header">
+                <h3>4. Álcalis Equivalentes (Cemento) y Gibson–Ashby (Espumas)</h3>
+              </div>
+              <p class="calc-desc">Criterio cemento <code>%Na₂O + 0.658%K₂O ≤ 0.6%</code>; escalamiento en espumas por densidad relativa <code>ρ*/ρ_s</code>.</p>
+              <div class="subcalc-split">
+                <div>
+                  <h4>Álcalis equivalentes</h4>
+                  <div class="input-grid-2">
+                    <label>% Na₂O <input id="alkNa" type="number" step="0.01" value="0.25" /></label>
+                    <label>% K₂O <input id="alkK" type="number" step="0.01" value="0.45" /></label>
+                  </div>
+                  <div id="alkOutput" class="calc-output"></div>
+                </div>
+                <div>
+                  <h4>Escalamiento Gibson–Ashby</h4>
+                  <div class="input-grid-2">
+                    <label>Densidad rel. (ρ*/ρ_s) <input id="gaRel" type="number" step="0.01" min="0.01" max="1" value="0.20" /></label>
+                  </div>
+                  <div id="gaOutput" class="calc-output"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h2>Formulario General de Repaso Rápido</h2>
+            <p>Todas las ecuaciones y umbrales numéricos que aparecen en las diapositivas.</p>
+          </div>
+          <div id="formulasReferenceGrid" class="formulas-grid"></div>
+        </section>
+
+        <!-- VIEW 6: TRAMPAS DE PARCIAL -->
+        <section id="view-trampas" class="view">
+          <div class="view-header">
+            <div>
+              <h1>Trampas Clásicas de Parcial</h1>
+              <p>28 distinciones sutiles de las presentaciones donde suele caer la mayoría.</p>
+            </div>
+          </div>
+
+          <div id="trapsBlockFilter" class="pill-group"></div>
+          <div id="trapsGrid" class="traps-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="data-bloques-1-2.js"></script>
+  <script src="data-bloques-3-4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
